@@ -3,19 +3,40 @@ import UserNotifications
 
 @MainActor
 class DogViewModel: ObservableObject {
+    
+    // MARK: - Properties
+    
     @Published var dogImageURL: URL?
     
-    @Published var likeCount = 0
-    @Published var dislikeCount = 0
+    @Published var likeCount = 0 {
+        didSet {
+            checkMilestone(like: likeCount, dislike: dislikeCount)
+        }
+    }
+    
+    @Published var dislikeCount = 0 {
+        didSet {
+            checkMilestone(like: likeCount, dislike: dislikeCount)
+        }
+    }
     
     @Published var breedName = ""
     
     private var repository: DogRepositoryProtocol
+    private let notificationViewModel = NotificationViewModel()
+
+    
+    
+    // MARK: - init
     
     init(repository: DogRepositoryProtocol = DogRepository()) {
         self.repository = repository
+        notificationViewModel.requestAuthorization()
         fetchRandomDogImage()
+        
     }
+    
+    // MARK: - Functions
     
     func fetchRandomDogImage() {
         Task {
@@ -64,5 +85,13 @@ class DogViewModel: ObservableObject {
     
     func greeting(name: String) -> String {
         return "Welcome to DogLike, \(name)!"
+    }
+    
+    func checkMilestone(like: Int, dislike: Int) {
+        if (like % 10 == 0 && like > 0) || (dislike % 10 == 0 && dislike > 0) {
+//          if dislike % 10 == 0 && dislike > 0 {
+              notificationViewModel.milestoneNotification(like: like, dislike: dislike)
+//          }
+        }
     }
 }

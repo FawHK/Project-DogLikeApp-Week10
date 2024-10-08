@@ -8,11 +8,11 @@
 import XCTest
 @testable import DogLike
 
-@MainActor
+
 final class DogLikeTests: XCTestCase {
     
-    
-    func testAppGreeting() throws {
+    @MainActor
+    func testAppGreeting() {
         // Arrange
         let dogViewModel = DogViewModel()
         
@@ -24,6 +24,7 @@ final class DogLikeTests: XCTestCase {
         
     }
     
+    @MainActor
     func testExtractBreedNameFromValidURL() throws {
         // Arrange
         let dogViewModel = DogViewModel()
@@ -35,6 +36,7 @@ final class DogLikeTests: XCTestCase {
         XCTAssertNotNil(dogViewModel.extractBreedName(from: url))
     }
     
+    @MainActor
     func testExtractBreedNameFromInvalidURL() throws {
         // Arrange
         let dogViewModel = DogViewModel()
@@ -46,7 +48,8 @@ final class DogLikeTests: XCTestCase {
         XCTAssertNil(dogViewModel.extractBreedName(from: url))
     }
     
-    func testDogLikeAction() throws {
+    @MainActor
+    func testDogLikeAction()  {
         // Arrange
         let dogViewModel = DogViewModel()
         
@@ -57,7 +60,8 @@ final class DogLikeTests: XCTestCase {
         XCTAssertEqual(dogViewModel.likeCount, 1)
     }
     
-    func testDogDislikeAction() throws {
+    @MainActor
+    func testDogDislikeAction() {
         // Arrange
         let dogViewModel = DogViewModel()
         

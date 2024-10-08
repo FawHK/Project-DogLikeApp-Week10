@@ -15,6 +15,7 @@
 		CE87D9432CB3A8BA00832BED /* DogRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE87D93E2CB3A8BA00832BED /* DogRepository.swift */; };
 		CE87D9442CB3A8BA00832BED /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE87D93B2CB3A8BA00832BED /* ContentView.swift */; };
 		CE87D9452CB3A8BA00832BED /* DogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE87D9392CB3A8BA00832BED /* DogViewModel.swift */; };
+		F55046012CB5468400C852F4 /* NotificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55046002CB5468400C852F4 /* NotificationViewModel.swift */; };
 		F5A7A8862CB3F6B80044391B /* DogLikeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A7A8842CB3F6B80044391B /* DogLikeTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -38,6 +39,7 @@
 		CE87D93B2CB3A8BA00832BED /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CE87D93D2CB3A8BA00832BED /* DogRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogRepositoryProtocol.swift; sourceTree = "<group>"; };
 		CE87D93E2CB3A8BA00832BED /* DogRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogRepository.swift; sourceTree = "<group>"; };
+		F55046002CB5468400C852F4 /* NotificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewModel.swift; sourceTree = "<group>"; };
 		F5A7A87B2CB3F6B10044391B /* DogLikeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DogLikeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5A7A8842CB3F6B80044391B /* DogLikeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogLikeTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -112,6 +114,7 @@
 			isa = PBXGroup;
 			children = (
 				CE87D9392CB3A8BA00832BED /* DogViewModel.swift */,
+				F55046002CB5468400C852F4 /* NotificationViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -246,6 +249,7 @@
 				CE87D9402CB3A8BA00832BED /* DogLikeApp.swift in Sources */,
 				CE87D9412CB3A8BA00832BED /* DogResponse.swift in Sources */,
 				CE87D9422CB3A8BA00832BED /* DogRepositoryProtocol.swift in Sources */,
+				F55046012CB5468400C852F4 /* NotificationViewModel.swift in Sources */,
 				CE87D9432CB3A8BA00832BED /* DogRepository.swift in Sources */,
 				CE87D9442CB3A8BA00832BED /* ContentView.swift in Sources */,
 				CE87D9452CB3A8BA00832BED /* DogViewModel.swift in Sources */,
