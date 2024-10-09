@@ -3,9 +3,12 @@ import SwiftUI
 struct ContentView: View {
     
     // MARK: - Properties
-
+    
     @StateObject private var viewModel = DogViewModel()
-//    @StateObject private var notificationViewModel = NotificationViewModel()
+    //    @StateObject private var notificationViewModel = NotificationViewModel()
+    @State private var isLiked = false
+    @State private var isDisliked = false
+    @State private var scaleText = false
     
     
     // MARK: - Body
@@ -17,12 +20,19 @@ struct ContentView: View {
                 Spacer()
                 
                 Text(viewModel.breedName)
-                     .font(.largeTitle)
-                     .fontWeight(.bold)
-                     .foregroundColor(.black)
-                     .padding()
-                     .background(Color.blue.opacity(0.3))
-                     .cornerRadius(10)
+                    .font(.system(size: scaleText ? 50 : 30))
+                    .fontWeight(.bold)
+                    .foregroundColor(.black)
+                    .padding()
+                    .background(Color.blue.opacity(0.3))
+                    .cornerRadius(10)
+                    .onTapGesture {
+                        withAnimation(.easeInOut) {
+                            scaleText.toggle()
+                        }
+                    }
+                    .padding(.horizontal)
+                
                 
                 Spacer()
                 
@@ -41,30 +51,52 @@ struct ContentView: View {
                 } else {
                     ProgressView()
                 }
-
+                
                 Spacer()
                 
                 HStack {
-                    Button(action: {
-                        viewModel.dislikeAction()
-                    }) {
-                        Image(systemName: "hand.thumbsdown")
-                            .font(.system(size: 50))
+                    Button(action: dislikeAction) {
+                        Image(systemName: isDisliked ? "hand.thumbsdown.fill" : "hand.thumbsdown")
+                            .font(.system(size: isDisliked ? 40 : 50))
+                            .foregroundStyle(isDisliked ? .red : .blue)
+                            .symbolEffect(.pulse, value: isDisliked)
+                        
+                        
                     }
                     .padding()
                     
-                    Button(action: {
-                        viewModel.likeAction()
-                    }) {
-                        Image(systemName: "hand.thumbsup")
-                            .font(.system(size: 50))
+                    Button(action: likeAction) {
+                        Image(systemName: isLiked ? "hand.thumbsup.fill" : "hand.thumbsup")
+                            .font(.system(size: isLiked ? 70 : 50))
+                            .foregroundStyle(isLiked ? .green : .blue)
+                            .symbolEffect(.pulse, value: isLiked)
                     }
                     .padding()
                 }
             }
-//            .onAppear {
-//                notificationViewModel.requestAuthorization()
-//            }
+            //            .onAppear {
+            //                notificationViewModel.requestAuthorization()
+            //            }
+        }
+    }
+    
+    // MARK: - Functions
+    
+    private func likeAction() {
+        withAnimation(.bouncy(duration: 0.9, extraBounce: 0.6)) {
+            viewModel.likeAction()
+            isLiked = true
+        } completion: {
+            isLiked = false
+        }
+    }
+    
+    private func dislikeAction() {
+        withAnimation(.bouncy(duration: 0.9, extraBounce: 0.6)) {
+            viewModel.dislikeAction()
+            isDisliked = true
+        } completion: {
+            isDisliked = false
         }
     }
 }

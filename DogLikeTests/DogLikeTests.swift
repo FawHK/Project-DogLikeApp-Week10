@@ -19,7 +19,7 @@ final class DogLikeTests: XCTestCase {
         // Act
         let name = "Fawwaz"
         
-        // Assert
+        // Assert 
         XCTAssertEqual(dogViewModel.greeting(name: name), "Welcome to DogLike, \(name)!")
         
     }

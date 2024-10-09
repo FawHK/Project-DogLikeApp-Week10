@@ -33,7 +33,6 @@ class DogViewModel: ObservableObject {
         self.repository = repository
         notificationViewModel.requestAuthorization()
         fetchRandomDogImage()
-        
     }
     
     // MARK: - Functions
@@ -89,9 +88,7 @@ class DogViewModel: ObservableObject {
     
     func checkMilestone(like: Int, dislike: Int) {
         if (like % 10 == 0 && like > 0) || (dislike % 10 == 0 && dislike > 0) {
-//          if dislike % 10 == 0 && dislike > 0 {
               notificationViewModel.milestoneNotification(like: like, dislike: dislike)
-//          }
         }
     }
 }
