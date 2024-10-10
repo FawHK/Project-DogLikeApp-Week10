@@ -1,5 +1,6 @@
 import SwiftUI
 
+
 struct ContentView: View {
     
     // MARK: - Properties
@@ -9,6 +10,10 @@ struct ContentView: View {
     @State private var isLiked = false
     @State private var isDisliked = false
     @State private var scaleText = false
+    @State private var offset = CGSize.zero
+    
+    @GestureState private var scale = 1.0
+    
     
     
     // MARK: - Body
@@ -44,10 +49,49 @@ struct ContentView: View {
                             .frame(maxWidth: .infinity, maxHeight: 400)
                             .cornerRadius(20)
                             .shadow(radius: 10)
+                            .scaleEffect(scale)
                     } placeholder: {
                         ProgressView()
                     }
                     .frame(width: 300, height: 400)
+                    .onTapGesture {
+                        print(dogImageURL)
+                    }
+                    .onLongPressGesture(minimumDuration: 1.5) {
+                        likeAction()
+                    }
+                    .offset(offset)
+                    .gesture(
+                        SimultaneousGesture(
+                            MagnifyGesture()
+                                .updating($scale) { value, gesture, transaction in
+                                    gesture = value.magnification
+                                },
+                            DragGesture(minimumDistance: 20)
+                                .onChanged { value in
+                                    offset = value.translation
+                                }
+                                .onEnded { value in
+                                    let direction = self.detectDirection(value: value)
+                                    if direction == .left {
+                                        withAnimation(.spring()) {
+                                            likeAction()
+                                            offset = .zero
+                                        }
+                                    } else if direction == .right {
+                                        withAnimation(.spring()) {
+                                            dislikeAction()
+                                            offset = .zero
+                                        }
+                                    } else if direction == .up {
+                                        offset = .zero
+                                    } else if direction == .down {
+                                        offset = .zero
+                                    }
+                                }
+                        )
+                    )
+                    
                 } else {
                     ProgressView()
                 }
@@ -57,7 +101,7 @@ struct ContentView: View {
                 HStack {
                     Button(action: dislikeAction) {
                         Image(systemName: isDisliked ? "hand.thumbsdown.fill" : "hand.thumbsdown")
-                            .font(.system(size: isDisliked ? 40 : 50))
+                            .font(.system(size: 50))
                             .foregroundStyle(isDisliked ? .red : .blue)
                             .symbolEffect(.pulse, value: isDisliked)
                         
@@ -67,7 +111,7 @@ struct ContentView: View {
                     
                     Button(action: likeAction) {
                         Image(systemName: isLiked ? "hand.thumbsup.fill" : "hand.thumbsup")
-                            .font(.system(size: isLiked ? 70 : 50))
+                            .font(.system(size: 50))
                             .foregroundStyle(isLiked ? .green : .blue)
                             .symbolEffect(.pulse, value: isLiked)
                     }
@@ -83,7 +127,7 @@ struct ContentView: View {
     // MARK: - Functions
     
     private func likeAction() {
-        withAnimation(.bouncy(duration: 0.9, extraBounce: 0.6)) {
+        withAnimation(.bouncy(duration: 0.2, extraBounce: 0.2)) {
             viewModel.likeAction()
             isLiked = true
         } completion: {
@@ -92,12 +136,28 @@ struct ContentView: View {
     }
     
     private func dislikeAction() {
-        withAnimation(.bouncy(duration: 0.9, extraBounce: 0.6)) {
+        withAnimation(.bouncy(duration: 0.2, extraBounce: 0.2)) {
             viewModel.dislikeAction()
             isDisliked = true
         } completion: {
             isDisliked = false
         }
+    }
+    
+    private func detectDirection(value: DragGesture.Value) -> SwipeDirection {
+        if value.startLocation.x < value.location.x - 24 {
+            return .left
+        }
+        if value.startLocation.x > value.location.x + 24 {
+            return .right
+        }
+        if value.startLocation.y < value.location.y - 0 {
+            return .down
+        }
+        if value.startLocation.y > value.location.y + 0 {
+            return .up
+        }
+        return .none
     }
 }
 

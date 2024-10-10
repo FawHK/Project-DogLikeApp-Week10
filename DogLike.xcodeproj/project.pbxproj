@@ -15,6 +15,7 @@
 		CE87D9432CB3A8BA00832BED /* DogRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE87D93E2CB3A8BA00832BED /* DogRepository.swift */; };
 		CE87D9442CB3A8BA00832BED /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE87D93B2CB3A8BA00832BED /* ContentView.swift */; };
 		CE87D9452CB3A8BA00832BED /* DogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE87D9392CB3A8BA00832BED /* DogViewModel.swift */; };
+		F52F55352CB819FA0035873C /* SwipeDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52F55342CB819FA0035873C /* SwipeDirection.swift */; };
 		F55046012CB5468400C852F4 /* NotificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55046002CB5468400C852F4 /* NotificationViewModel.swift */; };
 		F5A7A8862CB3F6B80044391B /* DogLikeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A7A8842CB3F6B80044391B /* DogLikeTests.swift */; };
 /* End PBXBuildFile section */
@@ -39,6 +40,7 @@
 		CE87D93B2CB3A8BA00832BED /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CE87D93D2CB3A8BA00832BED /* DogRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogRepositoryProtocol.swift; sourceTree = "<group>"; };
 		CE87D93E2CB3A8BA00832BED /* DogRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogRepository.swift; sourceTree = "<group>"; };
+		F52F55342CB819FA0035873C /* SwipeDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeDirection.swift; sourceTree = "<group>"; };
 		F55046002CB5468400C852F4 /* NotificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewModel.swift; sourceTree = "<group>"; };
 		F5A7A87B2CB3F6B10044391B /* DogLikeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DogLikeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5A7A8842CB3F6B80044391B /* DogLikeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogLikeTests.swift; sourceTree = "<group>"; };
@@ -88,6 +90,7 @@
 				CE87D93A2CB3A8BA00832BED /* ViewModel */,
 				CE87D93C2CB3A8BA00832BED /* View */,
 				CE87D93F2CB3A8BA00832BED /* Repository */,
+				F52F55332CB819D70035873C /* Utilities */,
 				CE75F2A82C8B1557001AD0A3 /* Assets.xcassets */,
 				CE75F2AA2C8B1557001AD0A3 /* Preview Content */,
 			);
@@ -134,6 +137,14 @@
 				CE87D93E2CB3A8BA00832BED /* DogRepository.swift */,
 			);
 			path = Repository;
+			sourceTree = "<group>";
+		};
+		F52F55332CB819D70035873C /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				F52F55342CB819FA0035873C /* SwipeDirection.swift */,
+			);
+			path = Utilities;
 			sourceTree = "<group>";
 		};
 		F5A7A8852CB3F6B80044391B /* DogLikeTests */ = {
@@ -246,6 +257,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F52F55352CB819FA0035873C /* SwipeDirection.swift in Sources */,
 				CE87D9402CB3A8BA00832BED /* DogLikeApp.swift in Sources */,
 				CE87D9412CB3A8BA00832BED /* DogResponse.swift in Sources */,
 				CE87D9422CB3A8BA00832BED /* DogRepositoryProtocol.swift in Sources */,
