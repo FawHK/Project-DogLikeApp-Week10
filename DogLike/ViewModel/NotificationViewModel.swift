@@ -42,7 +42,7 @@ class NotificationViewModel: ObservableObject {
         content.body = "It's time to like some puppies "
         
         var date = DateComponents()
-        date.hour = 15
+        date.hour = 19
         date.minute = 11
         let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: true)
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)

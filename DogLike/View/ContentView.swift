@@ -6,7 +6,7 @@ struct ContentView: View {
     // MARK: - Properties
     
     @StateObject private var viewModel = DogViewModel()
-    //    @StateObject private var notificationViewModel = NotificationViewModel()
+    
     @State private var isLiked = false
     @State private var isDisliked = false
     @State private var scaleText = false
@@ -118,9 +118,6 @@ struct ContentView: View {
                     .padding()
                 }
             }
-            //            .onAppear {
-            //                notificationViewModel.requestAuthorization()
-            //            }
         }
     }
     
